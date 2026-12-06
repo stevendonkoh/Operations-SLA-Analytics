@@ -36,17 +36,32 @@ Operations-SLA-Analytics/
 │   └── dashboard_preview.png
 ├── data/
 │   ├── train.parquet
-│   └── helpdesk_tickets_clean.csv
+│   ├── helpdesk_tickets_clean.csv
+│   └── README.md
 ├── docs/
-│   └── analysis_summary.md
+│   ├── analysis_summary.md
+│   └── validation-and-limitations.md
 ├── analysis.py
 ├── requirements.txt
 └── README.md
 ```
 
-## Data and preparation
+## Data source and attribution
 
-The project uses `data/train.parquet` as its source dataset. The Python script:
+The project uses the **issues** table from *Help Desk Tickets* (version 3), authored by Mohammad Abdellatif and published on Mendeley Data. The Parquet file is the processed `issues` view distributed through the Hugging Face dataset repository.
+
+- Original dataset: [Mendeley Data — Help Desk Tickets, version 3](https://data.mendeley.com/datasets/btm76zndnt/3)
+- DOI: [10.17632/btm76zndnt.3](https://doi.org/10.17632/btm76zndnt.3)
+- Processed Parquet distribution: [Hugging Face — tasksource/help-desk-tickets](https://huggingface.co/datasets/tasksource/help-desk-tickets)
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+**Citation:** Abdellatif, Mohammad. *Help Desk Tickets*. Mendeley Data, version 3. https://doi.org/10.17632/btm76zndnt.3
+
+The source publisher describes the records as anonymised help-desk data from an international software company, covering January 2007 to March 2023. This project analyses issue metadata; its findings should be interpreted within the limitations described below.
+
+## Data preparation
+
+The Python script:
 
 1. Loads the Parquet dataset with Pandas.
 2. Inspects dimensions, columns, missing values, data types and descriptive statistics.
@@ -123,6 +138,7 @@ Open `Dashboard/Help_desk_dashboard.pbix` in Power BI Desktop to explore the rep
 - The dataset contains a substantial unknown-priority group. Priority comparisons should be interpreted with that missing classification in mind.
 - Very long historical tickets strongly affect the mean. The median is used in the dashboard to reduce the influence of extreme values.
 - The status donut intentionally displays major statuses rather than every low-frequency status category. The total-ticket KPI remains based on all ticket records.
+- The source data is attributed to its original publisher above; consult the source licence before redistributing modified copies.
 
 ## Author
 
@@ -131,4 +147,4 @@ GitHub: [@stevendonkoh](https://github.com/stevendonkoh)
 
 ## Final Review and Submission Notes
 
-See [Final Validation and Limitations Review](docs/validation-and-limitations.md) for the recorded data checks, KPI definitions, dashboard design decisions, reproducibility notes, and limitations. No documented SLA target is available, so formal SLA breach rates are not claimed.
+See [Analysis Summary](docs/analysis_summary.md) and [Final Validation and Limitations Review](docs/validation-and-limitations.md) for the recorded data checks, KPI definitions, dashboard design decisions, reproducibility notes, and limitations. No documented SLA target is available, so formal SLA breach rates are not claimed.
