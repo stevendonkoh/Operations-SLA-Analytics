@@ -128,3 +128,7 @@ Open `Dashboard/Help_desk_dashboard.pbix` in Power BI Desktop to explore the rep
 
 **Steven Donkoh**  
 GitHub: [@stevendonkoh](https://github.com/stevendonkoh)
+
+## Final Review and Submission Notes
+
+See [Final Validation and Limitations Review](docs/validation-and-limitations.md) for the recorded data checks, KPI definitions, dashboard design decisions, reproducibility notes, and limitations. No documented SLA target is available, so formal SLA breach rates are not claimed.
